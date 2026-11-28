@@ -419,9 +419,9 @@ _<span style="color:green">Added in version 2.0.0</span>_
 
 ---
 
-(backendLockfile)=
+(backendLockfiles)=
 
-### **`backendLockfile`** -- Environment backend lockfile
+### **`backendLockfiles`** -- Environment backend lockfile
 
 | Type | Default value                                                                                                                                                                    |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -469,9 +469,9 @@ _<span style="color:green">Added in version 2.0.0</span>_
 
 ### **`cleanedLockfiles`** -- Lockfiles to be cleaned/ignored
 
-| Type | Default value                                                                                                                                                                |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| str  | Depends on {ref}`${ignoreLockfiles}<ignoreLockfiles>`:<br>- if true: [{ref}`${backendLockfile}<backendLockfile>`,{ref}`${extraLockfiles}<extraLockfiles>`]<br>- if false: [] |
+| Type | Default value                                                                                                                                                                  |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| str  | Depends on {ref}`${ignoreLockfiles}<ignoreLockfiles>`:<br>- if true: [{ref}`${backendLockfiles}<backendLockfiles>`,{ref}`${extraLockfiles}<extraLockfiles>`]<br>- if false: [] |
 
 Lockfiles to be cleaned and ignored in source control, depending if {ref}`${ignoreLockfiles}<ignoreLockfiles>` is enabled.
 

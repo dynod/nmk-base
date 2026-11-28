@@ -349,8 +349,8 @@ class CleanBuilder(NmkTaskBuilder):
         :param path: path (or list of paths) to be deleted
         """
 
-        # Iterate on all paths to delete
-        for p in path if isinstance(path, list) else [path]:
+        # Iterate on all (non-empty) paths to delete
+        for p in filter(lambda p: p, path if isinstance(path, list) else [path]):
             # Check path
             to_delete = Path(p)
             if to_delete.is_dir():
