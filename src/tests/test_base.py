@@ -183,16 +183,14 @@ class TestBasePlugin(NmkBaseTester):
         monkeypatch.setattr(
             subprocess,
             "run",
-            lambda args, **kwargs: subprocess.CompletedProcess(args, 0, "# Fake packages list\nsomePackage==1.2.3\nrich==4.5.6", ""),  # type: ignore
+            lambda args, **kwargs: subprocess.CompletedProcess(args, 0, "foo\nbar\n", ""),  # type: ignore
         )
 
         # Test a simple venv update
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["py.venv"])
 
-        # Verify output files
-        output_req = self.test_folder / "out" / "requirements.txt"
-        assert output_req.exists()
-        assert "rich==" in output_req.read_text()
+        # Check executed commands (with uv backend)
+        self.check_logs(["Running command: ['uv', 'sync'", "Running command: ['uv', 'export'"], check_order=True)
 
     def test_venv_not_mutable(self, monkeypatch: pytest.MonkeyPatch):
         # Fake non-mutable backend
