@@ -155,7 +155,7 @@ javaRuntimeCustomPath: /tmp/custom/java
 
 ## Lockfiles
 
-Additional lockfiles (to be handled the same way than {ref}`${backendLockfile}<backendLockfile>`) can be contributed to the {ref}`${extraLockfiles}<extraLockfiles>` item.
+Additional lockfiles (to be handled the same way than {ref}`${backendLockfiles}<backendLockfiles>`) can be contributed to the {ref}`${extraLockfiles}<extraLockfiles>` item.
 
 Example:
 

@@ -28,7 +28,7 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 ### Config updates
 
 - Added {ref}`${backendName}<backendName>`: name of current **`buildenv`** environment backend
-- Added {ref}`${backendLockfile}<backendLockfile>`: lockfile path for current **`buildenv`** environment backend, if any
+- Added {ref}`${backendLockfiles}<backendLockfiles>`: lockfile path for current **`buildenv`** environment backend, if any
 - Added {ref}`${ignoreLockfiles}<ignoreLockfiles>`: boolean flag to ignore lockfiles in source control
 - Added {ref}`${extraLockfiles}<extraLockfiles>`: extra lockfiles paths from other plugins
 - Added {ref}`${cleanedLockfiles}<cleanedLockfiles>`: lockfiles paths to be cleaned/ignored

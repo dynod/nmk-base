@@ -4,13 +4,14 @@ config:
     __resolver__: nmk_base.backends.BackendNameResolver
 
   # Buildenv backend lockfile
-  backendLockfile:
-    __resolver__: nmk_base.resolvers.MultiStrChoiceResolver
+  backendLockfiles:
+    __resolver__: nmk_base.resolvers.MultiListChoiceResolver
     params:
       key: ${backendName}
       choices:
-        uv: ${PROJECTDIR}/uv.lock
-      default: ""
+        uv:
+          - ${PROJECTDIR}/uv.lock
+      default: []
 
   # By default: ignore lockfiles in source control
   ignoreLockfiles: true
@@ -25,7 +26,7 @@ config:
       key: ${ignoreLockfiles}
       choices:
         true:
-          - ${backendLockfile}
+          - ${backendLockfiles}
           - ${extraLockfiles}
       default: []
 
