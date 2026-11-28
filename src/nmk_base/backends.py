@@ -59,3 +59,17 @@ class BackendNameResolver(NmkStrConfigResolver):
         :param name: The config name
         """
         return self.model.env_backend.name
+
+
+class BackendWrapperResolver(NmkStrConfigResolver):
+    """
+    Resolver for the backend command wrapper.
+    """
+
+    def get_value(self, name: str) -> str:
+        """
+        Get the backend command wrapper.
+
+        :param name: The config name
+        """
+        return self.model.env_backend.run_wrapper

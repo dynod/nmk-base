@@ -376,3 +376,8 @@ class TestBasePlugin(NmkBaseTester):
         monkeypatch.setattr(shutil, "which", lambda cmd: "/usr/bin/java" if cmd == "java" else old_which(cmd))  # type: ignore
         self.nmk(p, extra_args=["--print", "javaRuntime"])
         self.check_logs("'java' command found in system path:")
+
+    def test_backend_properties(self):
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "backendName", "--print", "backendWrapper"])
+        self.check_logs('Config dump: { "backendName": "uv", "backendWrapper": "uv run" }')

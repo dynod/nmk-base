@@ -3,6 +3,10 @@ config:
   backendName:
     __resolver__: nmk_base.backends.BackendNameResolver
 
+  # Buildenv backend command wrapper
+  backendWrapper:
+    __resolver__: nmk_base.backends.BackendWrapperResolver
+
   # Buildenv backend lockfile
   backendLockfiles:
     __resolver__: nmk_base.resolvers.MultiListChoiceResolver

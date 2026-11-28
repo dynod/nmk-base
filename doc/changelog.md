@@ -8,6 +8,12 @@ Only interface and important behavior changes are listed here.
 The fully detailed changelog is also available on [Github](https://github.com/dynod/nmk-base/releases)
 ```
 
+## Release 2.1
+
+### Config updates
+
+- Added {ref}`${backendWrapper}<backendWrapper>`: current **`buildenv`** environment backend command wrapper
+
 ## Release 2.0
 
 ### Supported python versions
