@@ -387,6 +387,18 @@ _<span style="color:green">Added in version 1.2.0</span>_
 
 ---
 
+(venvRequirementsUpdated)=
+
+### **`venvRequirementsUpdated`** -- requirements update flag
+
+| Type | Default value |
+| ---- | ------------- |
+| bool | `false`       |
+
+This item is used to enable venv update trigger in {ref}`py.venv<py.venv>` task, which is expected to be performed only if requirements actually changed.
+
+---
+
 ## Environment backend
 
 ---

@@ -186,8 +186,8 @@ class TestBasePlugin(NmkBaseTester):
             lambda args, **kwargs: subprocess.CompletedProcess(args, 0, "foo\nbar\n", ""),  # type: ignore
         )
 
-        # Test a simple venv update
-        self.nmk(self.prepare_project("ref_base.yml"), extra_args=["py.venv"])
+        # Test a simple venv update, with forced update
+        self.nmk(self.prepare_project("ref_base.yml"), extra_args=["py.venv", "--config", '{"venvRequirementsUpdated":true}'])
 
         # Check executed commands (with uv backend)
         self.check_logs(["Running command: ['uv', 'sync'", "Running command: ['uv', 'export'"], check_order=True)
@@ -235,7 +235,7 @@ class TestBasePlugin(NmkBaseTester):
             project,
             extra_args=["py.req", "--force"],
         )
-        self.check_logs(["Updated config item: venvRequirementsUpdated=False"])
+        self.check_logs(["No updates for config item: venvRequirementsUpdated"])
 
         # Try again
         self.nmk(

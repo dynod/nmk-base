@@ -17,6 +17,7 @@ from jinja2 import Environment, Template, meta
 from nmk.model.builder import NmkTaskBuilder
 from nmk.model.config import NmkStaticConfig
 from nmk.model.keys import NmkRootConfig
+from nmk.model.model import NmkModel
 from nmk.utils import run_with_logs
 from rich.progress import (
     BarColumn,
@@ -31,12 +32,41 @@ from urllib3.exceptions import InsecureRequestWarning
 
 # Resolvers may be temporarily not available (should not happen in normal usage); ignore and let it fail later if resolvers are actually used
 with contextlib.suppress(ImportError):  # pragma: no cover
-    from .resolvers import (  # NOQA: F401 # type: ignore
-        MultiChoiceResolver,
-        MultiDictChoiceResolver,
-        MultiListChoiceResolver,
-        MultiStrChoiceResolver,
+    from .resolvers import (  # NOQA: F401
+        MultiChoiceResolver,  # type: ignore
+        MultiDictChoiceResolver,  # type: ignore
+        MultiListChoiceResolver,  # type: ignore
+        MultiStrChoiceResolver,  # type: ignore
     )
+
+
+def get_line_endings(path: Path, model: NmkModel) -> str | None:
+    """
+    Get line endings to be applied for a given path file extension
+
+    :param path: Path to file for which check line endings
+    :param model: NmkModel instance to get config items from
+    """
+
+    # By default, keep system-defined line endings
+    line_endings = None
+    if path.suffix:  # pragma: no branch
+        # Check for forced line endings
+        suffix = path.suffix.lower()
+
+        linuxLineEndings = model.config["linuxLineEndings"].value
+        windowsLineEndings = model.config["windowsLineEndings"].value
+        assert isinstance(linuxLineEndings, list)
+        assert isinstance(windowsLineEndings, list)
+        if suffix in linuxLineEndings:
+            # Always generate with Linux line endings
+            line_endings = "\n"
+
+        if suffix in windowsLineEndings:
+            # Always generate with Windows line endings
+            line_endings = "\r\n"
+
+    return line_endings
 
 
 class TemplateBuilder(NmkTaskBuilder):
@@ -54,7 +84,9 @@ class TemplateBuilder(NmkTaskBuilder):
         v_path = Path(str(v))
         if v_path.is_absolute():
             try:
-                return v_path.relative_to(self.model.config[NmkRootConfig.PROJECT_DIR].value).as_posix()
+                p_dir = self.model.config[NmkRootConfig.PROJECT_DIR].value
+                assert isinstance(p_dir, (str, Path)), f"Internal error; expected string for {NmkRootConfig.PROJECT_DIR} config item, got {type(p_dir)}"
+                return v_path.relative_to(p_dir).as_posix()
             except ValueError:  # pragma: no cover
                 # Simply ignore, non project -relative
                 pass
@@ -105,6 +137,42 @@ class TemplateBuilder(NmkTaskBuilder):
         all_kw.update(kwargs)
         return Template(template_source).render(all_kw)
 
+    def read_content(self, output: Path, line_endings: str | None, needs_update_info: bool) -> str:
+        """
+        Read content of output file (if any)
+
+        :param output: Path to output file to be read
+        :param line_endings: Line endings to use when reading the file
+        :param needs_update_info: Whether to read update information
+        :return: Content of output file (empty string if file does not exist or if update information is not needed)
+        """
+
+        content = ""
+        if output.is_file() and needs_update_info:
+            with output.open(newline=line_endings) as o:
+                content = o.read()
+        return content
+
+    def set_update_info(self, file_updated_info: str | None, updated: bool):
+        """
+        Store "updated" information in the specified config item
+
+        :param file_updated_info: Config item name where to store information that output file has been updated
+        :param updated: Whether the output file has been updated
+        """
+
+        # Store "updated" information
+        if file_updated_info and updated:
+            assert file_updated_info in self.model.config, f'Unknown referenced config item to store "file updated" information: {file_updated_info}'
+            file_updated_info_item = self.model.config[file_updated_info]
+            assert isinstance(file_updated_info_item, NmkStaticConfig) and (file_updated_info_item.value_type is bool), (
+                f"Expected static boolean config item for {file_updated_info}"
+            )
+            file_updated_info_item.static_value = updated
+            self.logger.debug(f"Updated config item: {file_updated_info}={file_updated_info_item.value}")
+        else:
+            self.logger.debug(f"No updates for config item: {file_updated_info}")
+
     def build_from_template(
         self,
         template: Path,
@@ -123,29 +191,12 @@ class TemplateBuilder(NmkTaskBuilder):
         :throw: AssertionError if unknown keyword is referenced in template
         """
 
-        # By default, keep system-defined line endings
-        line_endings = None
-        if output.suffix:  # pragma: no branch
-            # Check for forced line endings
-            suffix = output.suffix.lower()
-
-            linuxLineEndings = self.model.config["linuxLineEndings"].value
-            windowsLineEndings = self.model.config["windowsLineEndings"].value
-            assert isinstance(linuxLineEndings, list)
-            assert isinstance(windowsLineEndings, list)
-            if suffix in linuxLineEndings:
-                # Always generate with Linux line endings
-                line_endings = "\n"
-
-            if suffix in windowsLineEndings:
-                # Always generate with Windows line endings
-                line_endings = "\r\n"
+        # Prepare line endings to use for output file (if any)
+        line_endings = get_line_endings(output, self.model)
 
         # Read previous output (only if file_updated_info is set)
-        previous_content = ""
-        if output.is_file() and file_updated_info:
-            with output.open(newline=line_endings) as o:
-                previous_content = o.read()
+        needs_update_info = file_updated_info is not None and file_updated_info != ""
+        previous_content = self.read_content(output, line_endings, needs_update_info=needs_update_info)
 
         # Load template and render it
         self.logger.debug(f"Generating {output} from template {template}")
@@ -156,18 +207,11 @@ class TemplateBuilder(NmkTaskBuilder):
             o.write(rendered_content)
 
         # Store "updated" information
-        if file_updated_info:
-            assert file_updated_info in self.model.config, f'Unknown referenced config item to store "file updated" information: {file_updated_info}'
-            file_updated_info_item = self.model.config[file_updated_info]
-            assert isinstance(file_updated_info_item, NmkStaticConfig) and (file_updated_info_item.value_type is bool), (
-                f"Expected static boolean config item for {file_updated_info}"
-            )
-            file_updated_info_item.static_value = rendered_content != previous_content
-            self.logger.debug(f"Updated config item: {file_updated_info}={file_updated_info_item.value}")
+        self.set_update_info(file_updated_info, updated=(rendered_content != previous_content))
 
         return rendered_content
 
-    def build(
+    def build(  # type: ignore
         self,
         template: str,
         kwargs: dict[str, str] | None = None,
@@ -248,12 +292,13 @@ class TomlFileBuilder(TemplateBuilder):
                     continue
                 main[k] = self._check_paths(v)
 
-    def build(
+    def build(  # type: ignore
         self,
         fragment_files: list[str],
-        items: dict,
+        items: dict[Any, Any],
         plugin_name: str = "nmk-base",
-        kwargs: dict[str, str] = None,
+        kwargs: dict[str, str] | None = None,
+        file_updated_info: str | None = None,
     ):  # type: ignore
         """
         Generates toml file from fragments and items
@@ -262,6 +307,7 @@ class TomlFileBuilder(TemplateBuilder):
         :param items: Dict of toml items to be merged; only non-empty items are considered (no empty section will be added)
         :param plugin_name: Plugin name to be inserted in generated file heading comment
         :param kwargs: Map of keywords for templates rendering, indexed by name
+        :param file_updated_info: Config item name where to store information that output file has been updated
         """
 
         # Merge fragments to generate final file
@@ -281,12 +327,20 @@ class TomlFileBuilder(TemplateBuilder):
             {k: v for k, v in items.items() if (isinstance(v, dict) and len(v) > 0)},
         )
 
+        # Get previous content
+        line_endings = get_line_endings(self.main_output, self.model)
+        previous_content = self.read_content(self.main_output, line_endings, needs_update_info=file_updated_info is not None)
+
         # Finally write config to output file
         doc = TOMLDocument()
         doc.add(comment(f"Please don't edit: generated by {plugin_name} plugin"))
         doc.update(toml_file)
         toml_output = TOMLFile(self.main_output)
         toml_output.write(doc)
+
+        # Compare content
+        new_content = self.read_content(self.main_output, line_endings, needs_update_info=True)
+        self.set_update_info(file_updated_info, updated=(new_content != previous_content))
 
 
 class MkdirBuilder(NmkTaskBuilder):

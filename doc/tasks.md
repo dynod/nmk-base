@@ -309,6 +309,8 @@ It is triggered only if:
 - the requirements template (from {ref}`${venvRequirementsTemplate}<venvRequirementsTemplate>` config list) is updated
 - project files are updated
 
+If the requirements list actually changed, this task sets the {ref}`${venvRequirementsUpdated}<venvRequirementsUpdated>` item to `true`.
+
 ---
 
 (py.venv)=
@@ -324,11 +326,17 @@ It is triggered only if:
 
 This task updates the Python venv from the expected requirements, as soon as they are updated (i.e. when {ref}`${venvRequirements}<venvRequirements>` file changes).
 
-It also generates a dump ({ref}`${venvState}<venvState>`) of all installed packages (using the [pip requirement specifiers syntax](https://pip.pypa.io/en/stable/reference/requirement-specifiers/)); this dump can be used to compare builds, and/or to restore a previous build exact venv environment (from troubleshooting or others...)
+The venv update is triggered only if {ref}`${venvRequirementsUpdated}<venvRequirementsUpdated>` config item is set to `true`, otherwise it is skipped.
 
 ```{note}
-_<span style="color:green">Added in version 1.2.0</span>_
+_<span style="color:green">Behavior changed in version 2.1.0</span>_
 
+Previously, the venv update was skipped only if the environment backend was not mutable.
+```
+
+It also generates a dump ({ref}`${venvState}<venvState>`) of all installed packages (using the [pip requirement specifiers syntax](https://pip.pypa.io/en/stable/reference/requirement-specifiers/)); this dump can be used to compare builds, and/or to restore a previous build exact venv environment (from troubleshooting or others...)
+
+```{warning}
 If the current environment backend is not mutable (e.g. if it is a temporary venv created by **`uvx`** tool), this task won't run and the build will stop.
 The user shall exit and re-enter the environment to apply changes.
 ```
