@@ -77,23 +77,22 @@ class VenvUpdateBuilder(NmkTaskBuilder):
         :param is_ci: State if we are running in CI environment
         """
 
-        # If backend is not mutable, just stop here
+        # Were requirements *really* updated?
         backend = self.model.env_backend
-        if not backend.is_mutable():
-            # Were requirements *really* updated?
-            if requirements_updated:
-                self.logger.warning("Requirements have been updated; please exit and re-enter the environment to apply changes")
-
+        if not requirements_updated:
+            # Nothing to do
+            self.logger.debug("Requirements are up to date, nothing to do")
+            self.main_output.touch()
+        else:
+            # If backend is not mutable, just stop here
+            if not backend.is_mutable():
                 # On CI, fail build as we can't automate sub-shell spawning; otherwise just stop here
+                self.logger.warning("Requirements have been updated; please exit and re-enter the environment to apply changes")
                 raise RuntimeError("Build stopped") if is_ci else NmkStopHereError()
             else:
-                # Nothing to do
-                self.logger.debug("Requirements are up to date, nothing to do")
+                # Delegate to backend
+                backend.upgrade(full=False)
                 self.main_output.touch()
-        else:
-            # Delegate to backend
-            backend.upgrade(full=False)
-            self.main_output.touch()
 
         # Dump installed packages
         venv_status = self.outputs[1]

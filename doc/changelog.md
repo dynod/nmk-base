@@ -14,6 +14,17 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 
 - Added {ref}`${backendWrapper}<backendWrapper>`: current **`buildenv`** environment backend command wrapper
 
+### API updates
+
+- Added {py:func}`nmk_base.common.get_line_endings` function, allowing to get configured line endings for a given file
+- Added {py:func}`nmk_base.common.TemplateBuilder.read_content` method, to parse a given file content, with expected line endings
+- Added {py:func}`nmk_base.common.TemplateBuilder.set_update_info` method, to update output item according to if a given file content changed or not<br>(factorized implementation for {py:class}`~nmk_base.common.TemplateBuilder` and {py:class}`~nmk_base.common.TomlFileBuilder`)
+- Added `file_updated_info` to {py:func}`nmk_base.common.TomlFileBuilder.build` method, allowing to set a config item to `true` only if generated content changed
+
+### Tasks updates
+
+- {ref}`${py.venv}<py.venv>` now systematically skips venv update if {ref}`${venvRequirementsUpdated}<venvRequirementsUpdated>` value is `false`, allowing faster builds when venv requirements actually didn't changed.
+
 ## Release 2.0
 
 ### Supported python versions
