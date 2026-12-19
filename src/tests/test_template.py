@@ -45,6 +45,8 @@ class TestTemplate(TestHelper):
             "nmk.vscode",
             "--ignore-template",
             "nmk.github",
+            "--ignore-template",
+            "nmk.workspace",
             "-p",
             str(self.test_folder),
         ]
