@@ -2,18 +2,22 @@
 
 <style>
 element {MinimumWidth 130; HorizontalAlignment center}
+activityDiagram {
+    FontSize 20
+}
 </style>
-:setup;
-:build;
+
+:🛫   setup;
+:🛠   build;
 split
-    :tests;
+    :🤞   tests;
     kill
 split again
-    :package;
-    :publish;
+    :📦   package;
+    :🚚   publish;
     kill
 split again
-    :install;
+    :📥   install;
     kill
 
 @enduml
@@ -22,13 +26,16 @@ split again
 
 <style>
 element {MinimumWidth 130; HorizontalAlignment center}
+activityDiagram {
+    FontSize 20
+}
 </style>
-:setup;
-:build;
-:tests;
-:package;
-:install;
-:publish;
+:🛫   setup;
+:🛠   build;
+:🤞   tests;
+:📦   package;
+:📥   install;
+:🚚   publish;
 
 @enduml
 
@@ -36,11 +43,14 @@ element {MinimumWidth 130; HorizontalAlignment center}
 
 <style>
 element {MinimumWidth 130; HorizontalAlignment center}
+activityDiagram {
+    FontSize 20
+}
 </style>
-:build;
-:build.codegen;
-:build.preprocess;
-:build.compile;
-:build.doc;
+:🛠   build;
+:🎨   build.codegen;
+:🔧   build.preprocess;
+:🔨   build.compile;
+:📚   build.doc;
 
 @enduml

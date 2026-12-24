@@ -24,7 +24,7 @@ E.g. an `nmk tests package install publish` command results in the following wor
 
 (setup)=
 
-### **`setup`** task
+### 🛫 **`setup`** task
 
 The **`setup`** task aims to be the first phase of the build, allowing to perform prebuild operations like config files generation, dependencies checking, etc...
 
@@ -32,7 +32,7 @@ The **`setup`** task aims to be the first phase of the build, allowing to perfor
 
 (build)=
 
-### **`build`** task
+### 🛠 **`build`** task
 
 The **`build`** task shall be used to perform all operation that build temporary and/or artifact files for the current project.
 
@@ -46,7 +46,7 @@ It firstly depends on the **{ref}`setup<setup>`** task, and is then composed of 
 
 (build.codegen)=
 
-#### **`build.codegen`** task
+#### 🎨 **`build.codegen`** task
 
 The **`build.codegen`** task can be used to hook any code generation task, i.e. any process that creates/updates source code files expecting to be part of the build.
 
@@ -56,7 +56,7 @@ _<span style="color:green">Added in version 1.5.0</span>_
 
 (build.preprocess)=
 
-#### **`build.preprocess`** task
+#### 🔧 **`build.preprocess`** task
 
 The **`build.preprocess`** task can be used to hook any code preprocessing task, e.g.:
 
@@ -70,7 +70,7 @@ _<span style="color:green">Added in version 1.5.0</span>_
 
 (build.compile)=
 
-#### **`build.compile`** task
+#### 🔨 **`build.compile`** task
 
 The **`build.compile`** task can be used to hook any compilation task (whatever it means for any supported programming language)
 
@@ -80,7 +80,7 @@ _<span style="color:green">Added in version 1.5.0</span>_
 
 (build.doc)=
 
-#### **`build.doc`** task
+#### 📚 **`build.doc`** task
 
 The **`build.doc`** task can be used to hook any documentation build task.
 
@@ -90,7 +90,7 @@ _<span style="color:green">Added in version 1.5.0</span>_
 
 (tests)=
 
-### **`tests`** task
+### 🤞 **`tests`** task
 
 The **`tests`** task shall be used to perform all automated testing operations on generated software.
 
@@ -100,7 +100,7 @@ It depends on the **{ref}`build<build>`** task.
 
 (package)=
 
-### **`package`** task
+### 📦 **`package`** task
 
 The **`package`** task shall be used to package project artifacts from generated software.
 
@@ -110,7 +110,7 @@ It depends on the **{ref}`build<build>`** task.
 
 (install)=
 
-### **`install`** task
+### 📥 **`install`** task
 
 The **`install`** task shall be used to install generated software locally.
 
@@ -120,7 +120,7 @@ It depends on the **{ref}`build<build>`** task.
 
 (publish)=
 
-### **`publish`** task
+### 🚚 **`publish`** task
 
 The **`publish`** task shall be used to publish built artifacts where they should be stored, as decided by the project.
 
@@ -130,7 +130,7 @@ It depends on the **{ref}`package<package>`** task.
 
 (clean)=
 
-### **`clean`** task
+### 🧹 **`clean`** task
 
 The **`clean`** task shall be used to clean the project built files.
 
@@ -142,7 +142,7 @@ The **`clean`** task shall be used to clean the project built files.
 
 (version)=
 
-### **`version`** -- display version
+### 🏷 **`version`** -- display version
 
 | Property | Value/description                           |
 | -------- | ------------------------------------------- |
@@ -164,7 +164,7 @@ The **`version`** task will list the versions of **`nmk`** itself, plus all plug
 
 (help)=
 
-### **`help`** -- display help links
+### 🆘 **`help`** -- display help links
 
 | Property | Value/description                        |
 | -------- | ---------------------------------------- |
@@ -186,7 +186,7 @@ The **`help`** task will list the help page URL of **`nmk`** itself, plus all pl
 
 (tasks-task)=
 
-### **`tasks`** -- list known tasks
+### 🗃 **`tasks`** -- list known tasks
 
 | Property | Value/description                            |
 | -------- | -------------------------------------------- |
@@ -216,7 +216,7 @@ The **`tasks`** task will list all the known tasks for the built project.
 
 (git.clean)=
 
-### **`git.clean`** -- full clean
+### 🇬.🧹 **`git.clean`** -- full clean
 
 | Property | Value/description                 |
 | -------- | --------------------------------- |
@@ -236,7 +236,7 @@ All tasks in this chapter are dependencies of the main **{ref}`setup<setup>`** t
 
 (git.version)=
 
-### **`git.version`** -- git version update
+### 🇬.🏷 **`git.version`** -- git version update
 
 | Property | Value/description                               |
 | -------- | ----------------------------------------------- |
@@ -250,7 +250,7 @@ This task is used to update the {ref}`${gitVersionStamp}<gitVersionStamp>` file,
 
 (git.ignore)=
 
-### **`git.ignore`** -- generate .gitignore file
+### 🇬.😴 **`git.ignore`** -- generate .gitignore file
 
 | Property | Value/description                                                                     |
 | -------- | ------------------------------------------------------------------------------------- |
@@ -270,7 +270,7 @@ Notes:
 
 (git.attributes)=
 
-### **`git.attributes`** -- generate .gitattributes file
+### 🇬.⭐ **`git.attributes`** -- generate .gitattributes file
 
 | Property | Value/description                                                                               |
 | -------- | ----------------------------------------------------------------------------------------------- |
@@ -287,7 +287,7 @@ This task is used to update the {ref}`${gitAttributes}<gitAttributes>` file with
 
 (py.req)=
 
-### **`py.req`** -- generate python venv requirements file
+### 🐍.🗒 **`py.req`** -- generate python venv requirements file
 
 | Property | Value/description                                                                                                                                      |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -315,7 +315,7 @@ If the requirements list actually changed, this task sets the {ref}`${venvRequir
 
 (py.venv)=
 
-### **`py.venv`** -- update python venv
+### 🐍.📥 **`py.venv`** -- update python venv
 
 | Property | Value/description                                                                                                                                                                     |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -345,7 +345,7 @@ The user shall exit and re-enter the environment to apply changes.
 
 (out)=
 
-### **`out`** -- output folder creation
+### 📁 **`out`** -- output folder creation
 
 | Property | Value/description                        |
 | -------- | ---------------------------------------- |
@@ -364,7 +364,7 @@ All tasks in this chapter are dependencies of the main **{ref}`clean<clean>`** t
 
 (clean.out)=
 
-### **`clean.out`** -- output cleaning
+### 🧹.📁 **`clean.out`** -- output cleaning
 
 | Property | Value/description                        |
 | -------- | ---------------------------------------- |
@@ -385,7 +385,7 @@ The **`clean.out`** task will simply remove the {ref}`${outputDir}<outputDir>` f
 
 (clean.lockfiles)=
 
-### **`clean.lockfiles`** -- lockfile cleaning
+### 🧹.🔒 **`clean.lockfiles`** -- lockfile cleaning
 
 | Property | Value/description                                  |
 | -------- | -------------------------------------------------- |
@@ -406,7 +406,7 @@ All tasks in this chapter are dependencies of the built-in **prologue** task (i.
 
 (sys.deps)=
 
-### **`sys.deps`** -- check for system dependencies
+### ✅ **`sys.deps`** -- check for system dependencies
 
 | Property | Value/description                                   |
 | -------- | --------------------------------------------------- |
@@ -450,7 +450,7 @@ All tasks in this chapter are dependencies of the built-in **epilogue** task (i.
 
 (git.dirty)=
 
-### **`git.dirty`** -- check for dirty project folder
+### 🇬.🔍 **`git.dirty`** -- check for dirty project folder
 
 | Property | Value/description                                              |
 | -------- | -------------------------------------------------------------- |
