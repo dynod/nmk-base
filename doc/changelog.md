@@ -8,6 +8,21 @@ Only interface and important behavior changes are listed here.
 The fully detailed changelog is also available on [Github](https://github.com/dynod/nmk-base/releases)
 ```
 
+## Release 2.2
+
+### Config updates
+
+- Added items for common projects metadata:
+  - {ref}`${projectDescription}<projectDescription>`: one line project description
+  - {ref}`${projectReadme}<projectReadme>`: path to project README file
+  - {ref}`${projectRepository}<projectRepository>`: URL to project source code repository
+  - {ref}`${projectHomePage}<projectHomePage>`: URL to project home page
+  - {ref}`${projectDocumentation}<projectDocumentation>`: URL to project online documentation
+  - {ref}`${projectIssuesTracker}<projectIssuesTracker>`: URL to project issues tracker
+  - {ref}`${projectLicense}<projectLicense>`: project license **SPDX** identifier
+
+---
+
 ## Release 2.1
 
 ### Config updates
@@ -24,6 +39,8 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 ### Tasks updates
 
 - {ref}`${py.venv}<py.venv>` now systematically skips venv update if {ref}`${venvRequirementsUpdated}<venvRequirementsUpdated>` value is `false`, allowing faster builds when venv requirements actually didn't changed.
+
+---
 
 ## Release 2.0
 
@@ -60,6 +77,8 @@ Following config items are deprecated and will be removed from a future version:
 
 - <font color="red">backendLegacy</font>: always set to `false` (legacy buildenv backend is not supported)
 
+---
+
 ## Release 1.5
 
 - Add new build sub-tasks, to help other plugins hooking in the build phase at the right place:
@@ -68,10 +87,14 @@ Following config items are deprecated and will be removed from a future version:
   - {ref}`build.compile<build.compile>`
   - {ref}`build.doc<build.doc>`
 
+---
+
 ## Release 1.4
 
 - Change documentation theme
 - Add preliminary support for buildenv 2 install templates
+
+---
 
 ## Release 1.3
 
@@ -83,6 +106,8 @@ Following config items are deprecated and will be removed from a future version:
   - moved {py:class}`nmk_base.resolvers.MultiChoiceResolver` (and sub-classes) from `nmk_base.common` module, for more consistency
   - added {py:class}`nmk_base.common.DownloadBuilder` builder to handle download tasks (with progress bar + extraction option)
   - added {py:class}`nmk_base.resolvers.CommandResolver` resolver, to resolve a given command from a provided custom path or from system path
+
+---
 
 ## Release 1.2
 
@@ -97,9 +122,13 @@ Following config items are deprecated and will be removed from a future version:
 - {ref}`py.venv<py.venv>` and {ref}`py.req<py.req>` tasks inputs/outputs + behavior update to adapt to different environment backends.
 - API update: added {py:class}`nmk_base.common.MultiChoiceResolver` (+ subclasses) resolvers for factorized config item multi-choice resolution.
 
+---
+
 ## Release 1.1
 
 - Add {ref}`${isLocalBuild}<isLocalBuild>` and {ref}`${isCIBuild}<isCIBuild>` config items to detect build context
+
+---
 
 ## Release 1.0.1
 

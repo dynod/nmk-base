@@ -42,7 +42,7 @@ Output folder used to generate build artifacts, temporary files, tools reports, 
 
 | Type | Default value |
 | ---- | ------------- |
-| str  | MyProject     |
+| str  | "MyProject"   |
 
 Name of the project
 
@@ -57,6 +57,104 @@ Name of the project
 | str  | "Project Author" |
 
 Author of the project
+
+---
+
+(projectDescription)=
+
+### **`projectDescription`** -- one line project description
+
+| Type | Default value              |
+| ---- | -------------------------- |
+| str  | "Some project description" |
+
+One line project description, to be added to built project metadata
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectReadme)=
+
+### **`projectReadme`** -- project README file
+
+| Type | Default value                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------- |
+| str  | "[${PROJECTDIR}](https://nmk.readthedocs.io/en/stable/file.html#built-in-config-items)/README.md" |
+
+Path to project README file
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectRepository)=
+
+### **`projectRepository`** -- project repository URL
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | ""            |
+
+URL to project's source code repository
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectHomePage)=
+
+### **`projectHomePage`** -- project home page URL
+
+| Type | Default value                                    |
+| ---- | ------------------------------------------------ |
+| str  | "{ref}`${projectRepository}<projectRepository>`" |
+
+URL to project's home page (default is the same than repository URL)
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectDocumentation)=
+
+### **`projectDocumentation`** -- project documentation URL
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | ""            |
+
+URL to project's online documentation
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectIssuesTracker)=
+
+### **`projectIssuesTracker`** -- project issues tracker URL
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | ""            |
+
+URL to project's issues tracker
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
+(projectLicense)=
+
+### **`projectLicense`** -- project license SPDX identifier
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | ""            |
+
+Project license [SPDX identifier](https://spdx.org/licenses/)
+
+_<span style="color:green">Added in version 2.2.0</span>_
 
 ---
 
