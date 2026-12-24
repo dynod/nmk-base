@@ -13,7 +13,14 @@ config:
 
   # Some default things about the project
   projectName: MyProject
-  projectAuthor: "Project Author"
+  projectAuthor: Project Author
+  projectDescription: Some project description
+  projectReadme: ${PROJECTDIR}/README.md
+  projectRepository: ""
+  projectHomePage: ${projectRepository}
+  projectDocumentation: ""
+  projectIssuesTracker: ""
+  projectLicense: ""
 
   # Default used request function (for DownloadBuilder based tasks)
   requestFunction: requests.get
