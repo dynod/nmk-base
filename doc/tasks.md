@@ -252,12 +252,13 @@ This task is used to update the {ref}`${gitVersionStamp}<gitVersionStamp>` file,
 
 ### 🇬.😴 **`git.ignore`** -- generate .gitignore file
 
-| Property | Value/description                                                                     |
-| -------- | ------------------------------------------------------------------------------------- |
-| builder  | {py:class}`nmk_base.git.GitIgnore`                                                    |
-| input    | {ref}`${gitIgnore}<gitIgnore>` & {ref}`${gitIgnoreTemplate}<gitIgnoreTemplate>` files |
-| output   | {ref}`${gitIgnore}<gitIgnore>` & {ref}`${gitIgnoreStamp}<gitIgnoreStamp>` files       |
-| deps     | {ref}`out<out>` task                                                                  |
+| Property | Value/description                                                                                                       |
+| -------- | ----------------------------------------------------------------------------------------------------------------------- |
+| builder  | {py:class}`nmk_base.git.GitIgnore`                                                                                      |
+| input    | {ref}`${gitIgnore}<gitIgnore>` & {ref}`${gitIgnoreTemplate}<gitIgnoreTemplate>` files                                   |
+| output   | {ref}`${gitIgnore}<gitIgnore>` & {ref}`${gitIgnoreStamp}<gitIgnoreStamp>` files                                         |
+| deps     | {ref}`out<out>` task                                                                                                    |
+| if       | {ref}`${gitIgnoreTemplate}<gitIgnoreTemplate>` is set<br> <br>_<span style="color:green">Added in version 2.2.0</span>_ |
 
 This task is used to update the {ref}`${gitIgnore}<gitIgnore>` file with a fragment generated from the list of ignored files configured in {ref}`${gitIgnoredFiles}<gitIgnoredFiles>` item.
 
@@ -272,11 +273,13 @@ Notes:
 
 ### 🇬.⭐ **`git.attributes`** -- generate .gitattributes file
 
-| Property | Value/description                                                                               |
-| -------- | ----------------------------------------------------------------------------------------------- |
-| builder  | {py:class}`nmk_base.git.GitAttributes`                                                          |
-| output   | {ref}`${gitAttributes}<gitAttributes>` & {ref}`${gitAttributesStamp}<gitAttributesStamp>` files |
-| deps     | {ref}`out<out>` task                                                                            |
+| Property | Value/description                                                                                                               |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| builder  | {py:class}`nmk_base.git.GitAttributes`                                                                                          |
+| input    | {ref}`${gitAttributes}<gitAttributes>` & {ref}`${gitAttributesTemplate}<gitAttributesTemplate>` files                           |
+| output   | {ref}`${gitAttributes}<gitAttributes>` & {ref}`${gitAttributesStamp}<gitAttributesStamp>` files                                 |
+| deps     | {ref}`out<out>` task                                                                                                            |
+| if       | {ref}`${gitAttributesTemplate}<gitAttributesTemplate>` is set<br> <br>_<span style="color:green">Added in version 2.2.0</span>_ |
 
 This task is used to update the {ref}`${gitAttributes}<gitAttributes>` file with a fragment generated from the following config items:
 
