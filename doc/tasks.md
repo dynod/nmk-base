@@ -356,6 +356,23 @@ This task simply silently creates the {ref}`${outputDir}<outputDir>` folder. All
 
 ---
 
+(license)=
+
+### 📜 **`license`** -- generate license file from template
+
+| Property | Value/description                                             |
+| -------- | ------------------------------------------------------------- |
+| builder  | {py:class}`nmk_base.common.TemplateBuilder`                   |
+| input    | {ref}`${projectLicenseTemplate}<projectLicenseTemplate>` file |
+| output   | {ref}`${projectLicenseFile}<projectLicenseFile>` file         |
+| if       | {ref}`${projectLicenseTemplate}<projectLicenseTemplate>` file |
+
+This task generates the {ref}`${projectLicenseFile}<projectLicenseFile>` license file from {ref}`${projectLicenseTemplate}<projectLicenseTemplate>` template (if it is set).
+
+_<span style="color:green">Added in version 2.2.0</span>_
+
+---
+
 ## Clean tasks
 
 All tasks in this chapter are dependencies of the main **{ref}`clean<clean>`** task.

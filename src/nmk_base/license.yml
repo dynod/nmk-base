@@ -1,0 +1,27 @@
+config:
+  # License ID; should be a valid SPDX ID
+  projectLicense: ""
+
+  # Check if license ID is a standard one
+  projectLicenseIsStandard:
+    __resolver__: nmk_base.resolvers.LicenseCheckResolver
+    params:
+      license_id: ${projectLicense}
+
+  # Path to license file
+  projectLicenseFile: ${PROJECTDIR}/LICENSE
+
+  # Path to shared license template file
+  projectLicenseTemplate: ""
+
+tasks:
+  license:
+    description: Generate license file
+    emoji: ":scroll:"
+    if: ${projectLicenseTemplate}
+    appendToDeps: setup
+    input: ${projectLicenseTemplate}
+    output: ${projectLicenseFile}
+    builder: nmk_base.common.TemplateBuilder
+    params:
+      template: ${projectLicenseTemplate}

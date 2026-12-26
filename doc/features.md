@@ -74,3 +74,14 @@ Some Java-based tools are expecting to find the Java runtime. Provided {ref}`${j
 ## Common builders
 
 Some common **`nmk`** tasks builders are provided in the {py:mod}`nmk_base.common` python module, ready to use by other plugins.
+
+## License
+
+In order to harmonize projects licenses, it is possible to define a license template path through the {ref}`${projectLicenseTemplate}<projectLicenseTemplate>` item. If it is defined, the **{ref}`license<license>`** task will generate the license file of the project accordingly.
+
+The {ref}`${projectLicense}<projectLicense>` allows to specify the project license identifier. It may be:
+
+- either a standard [SPDX identifier](https://spdx.org/licenses/)
+- or any custom or proprietary license identifier
+
+The {ref}`${projectLicenseIsStandard}<projectLicenseIsStandard>` item can be used by **nmk** projects or plugins to check for this standard ID status.

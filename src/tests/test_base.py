@@ -40,23 +40,23 @@ class TestBasePlugin(NmkBaseTester):
 
     def test_build(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--dry-run"])
-        self.check_logs(["setup]] INFO 🛫 - Setup project configuration", "build]] INFO 🛠  - Build project artifacts", "16 built tasks"], check_order=True)
+        self.check_logs(["setup]] INFO 🛫 - Setup project configuration", "build]] INFO 🛠  - Build project artifacts", "17 built tasks"], check_order=True)
 
     def test_test(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--dry-run", "tests"])
-        self.check_logs(["tests]] INFO 🤞 - Run automated tests", "17 built tasks"], check_order=True)
+        self.check_logs(["tests]] INFO 🤞 - Run automated tests", "18 built tasks"], check_order=True)
 
     def test_package(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--dry-run", "package"])
-        self.check_logs(["package]] INFO 📦 - Package project artifacts", "17 built tasks"], check_order=True)
+        self.check_logs(["package]] INFO 📦 - Package project artifacts", "18 built tasks"], check_order=True)
 
     def test_install(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--dry-run", "install"])
-        self.check_logs(["install]] INFO 📥 - Install built software", "17 built tasks"], check_order=True)
+        self.check_logs(["install]] INFO 📥 - Install built software", "18 built tasks"], check_order=True)
 
     def test_publish(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--dry-run", "publish"])
-        self.check_logs(["publish]] INFO 🚚 - Publish artifacts", "18 built tasks"], check_order=True)
+        self.check_logs(["publish]] INFO 🚚 - Publish artifacts", "19 built tasks"], check_order=True)
 
     def test_version(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["version"])
@@ -381,3 +381,25 @@ class TestBasePlugin(NmkBaseTester):
         p = self.prepare_project("ref_base.yml")
         self.nmk(p, extra_args=["--print", "backendName", "--print", "backendWrapper"])
         self.check_logs('Config dump: { "backendName": "uv", "backendWrapper": "uv run" }')
+
+    def test_no_license(self):
+        # No license generation by default (no template)
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["license"])
+        self.check_logs("[license]] DEBUG 🐛 - Task skipped, nothing to do")
+
+        # License is not expected to be standard
+        self.nmk(p, extra_args=["--print", "projectLicenseIsStandard"])
+        self.check_logs('Config dump: { "projectLicenseIsStandard": false }')
+
+    def test_custom_license(self):
+        # Try with custom license (proprietary)
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "projectLicenseIsStandard", "--config", "projectLicense=Some Proprietary License"])
+        self.check_logs('Config dump: { "projectLicenseIsStandard": false }')
+
+    def test_standard_license(self):
+        # Try with standard license
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "projectLicenseIsStandard", "--config", "projectLicense=MIT"])
+        self.check_logs('Config dump: { "projectLicenseIsStandard": true }')

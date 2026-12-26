@@ -6,8 +6,9 @@ import shutil
 from pathlib import Path
 from typing import Any, cast
 
+from license_expression import ExpressionError, get_spdx_licensing
 from nmk.logs import NmkLogger
-from nmk.model.resolver import NmkConfigResolver, NmkDictConfigResolver, NmkListConfigResolver, NmkStrConfigResolver
+from nmk.model.resolver import NmkBoolConfigResolver, NmkConfigResolver, NmkDictConfigResolver, NmkListConfigResolver, NmkStrConfigResolver
 
 
 class FilesResolver(NmkListConfigResolver):
@@ -141,3 +142,29 @@ class CommandResolver(NmkStrConfigResolver):
                 NmkLogger.warning(f"'{command}' command was not found in system path")
 
         return output
+
+
+class LicenseCheckResolver(NmkBoolConfigResolver):
+    """Resolver used to check if a given license ID is standard"""
+
+    def get_value(self, name: str, license_id: str) -> bool:  # type: ignore
+        """
+        Checks if provided license ID is standard
+
+        :param name: config item name
+        :param license_id: the license ID to be checked
+        :return: True if license ID is a standard SPDX ID
+        """
+
+        license_id = license_id.strip()
+        if not license_id:
+            # No ID: not standard
+            return False
+
+        licensing = get_spdx_licensing()
+        try:
+            # Try to parse standard license expression
+            licensing.parse(license_id, validate=True, strict=True)  # type: ignore
+            return True
+        except ExpressionError:
+            return False

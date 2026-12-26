@@ -27,6 +27,7 @@ dependencies = [
     "requests",
     "rich",
     "ruamel.yaml",
+    "license-expression",
 ]
 description = "Base plugin for nmk build system"
 
