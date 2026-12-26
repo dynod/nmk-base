@@ -28,6 +28,7 @@ config:
     - requests
     - rich
     - ruamel.yaml
+    - license-expression
 
   # Extra project data
   pythonProjectFileItems:

@@ -12,14 +12,22 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 
 ### Config updates
 
-- Added items for common projects metadata:
+- Added items for common project metadata:
   - {ref}`${projectDescription}<projectDescription>`: one line project description
   - {ref}`${projectReadme}<projectReadme>`: path to project README file
   - {ref}`${projectRepository}<projectRepository>`: URL to project source code repository
   - {ref}`${projectHomePage}<projectHomePage>`: URL to project home page
   - {ref}`${projectDocumentation}<projectDocumentation>`: URL to project online documentation
   - {ref}`${projectIssuesTracker}<projectIssuesTracker>`: URL to project issues tracker
-  - {ref}`${projectLicense}<projectLicense>`: project license **SPDX** identifier
+- Added items for common project license handling:
+  - {ref}`${projectLicense}<projectLicense>`: project license identifier
+  - {ref}`${projectLicenseIsStandard}<projectLicenseIsStandard>`: checks if license identifier is a standard or custom one
+  - {ref}`${projectLicenseFile}<projectLicenseFile>`: path to project license file
+  - {ref}`${projectLicenseTemplate}<projectLicenseTemplate>`: path to project license template file
+
+### Task updates
+
+- Added **{ref}`license<license>`** task to generate license file from template
 
 ---
 
