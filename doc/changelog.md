@@ -28,6 +28,8 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 ### Task updates
 
 - Added **{ref}`license<license>`** task to generate license file from template
+- Enable **{ref}`git.ignore<git.ignore>`** task only if {ref}`${gitIgnoreTemplate}<gitIgnoreTemplate>` item is set
+- Enable **{ref}`git.attributes<git.attributes>`** task only if {ref}`${gitAttributesTemplate}<gitAttributesTemplate>` item is set
 
 ---
 
