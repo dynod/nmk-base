@@ -13,6 +13,10 @@ Both tasks behavior are configured by items described in {ref}`this chapter<git-
 
 Current project version is automatically detected from git tags, and generated in the {ref}`${gitVersion}<gitVersion>` config item.
 
+## Project name detection
+
+Current project name is automatically detected from git remote URL, and is available in the {ref}`${projectName}<projectName>` config item.
+
 ## Local/CI build context
 
 Current build context is detected from the current environment (i.e. if the **`CI`** env var is set), and following configuration items are generated accordingly:

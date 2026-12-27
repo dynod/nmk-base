@@ -42,9 +42,9 @@ Following items gather basic project metadata, used by **nmk** plugins to genera
 
 ### **`projectName`** -- project name
 
-| Type | Default value |
-| ---- | ------------- |
-| str  | "MyProject"   |
+| Type | Default value                                                                                                                                     |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| str  | "{ref}`${gitProjectName}<gitProjectName>`"<br> <br>_<span style="color:orange">Changed in version 2.3.0</span>_ -- Previous value was "MyProject" |
 
 Name of the project
 
@@ -398,6 +398,72 @@ List of files extensions (".xxx" format) with Windows line endings; will be decl
 | bool | {ref}`${isCIBuild}<isCIBuild>`<br> <br>_<span style="color:orange">Changed in version 1.1.0</span>_ -- Previous value was directly resolved by {py:class}`nmk_base.git.CIResolver` |
 
 Enablement flag for **{ref}`git.dirty<git.dirty>`** task (by default, returns True if the **CI** environment variable is defined).
+
+---
+
+(gitRemoteName)=
+
+### **`gitRemoteName`** -- main git remote name
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | "origin"      |
+
+Remote name to work with when wanting to parse remote URL for any purpose.
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitRemoteUrl)=
+
+### **`gitRemoteUrl`** -- git remote URL
+
+| Type | Default value                                       |
+| ---- | --------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.RemoteResolver` |
+
+URL for git remote named by {ref}`${gitRemoteName}<gitRemoteName>`.
+
+```{note}
+Will be an empty string if current project has either no remote for this name, or no remote at all.
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitProjectName)=
+
+### **`gitProjectName`** -- project name parsed from git URL
+
+| Type | Default value                                            |
+| ---- | -------------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.ProjectNameResolver` |
+
+Parsed project name from {ref}`${gitRemoteUrl}<gitRemoteUrl>` (i.e. last segment of the URL, without the `.git` suffix if any).
+
+```{note}
+Will fallback to {ref}`${gitFallbackProjectName}<gitFallbackProjectName>` if {ref}`${gitRemoteUrl}<gitRemoteUrl>` is empty.
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitFallbackProjectName)=
+
+### **`gitFallbackProjectName`** -- fallback project name when no remote
+
+| Type | Default value |
+| ---- | ------------- |
+| str  | "MyProject"   |
+
+Fallback value for project name if {ref}`${gitRemoteUrl}<gitRemoteUrl>` is empty.
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
 
 ## Python venv
 

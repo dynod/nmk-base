@@ -8,6 +8,19 @@ Only interface and important behavior changes are listed here.
 The fully detailed changelog is also available on [Github](https://github.com/dynod/nmk-base/releases)
 ```
 
+## Release 2.3
+
+### Config updates
+
+- Added git remote related items:
+  - {ref}`${gitRemoteName}<gitRemoteName>`: name of git remote to work with for remote URL based processing
+  - {ref}`${gitRemoteUrl}<gitRemoteUrl>`: parsed git remote URL
+  - {ref}`${gitProjectName}<gitProjectName>`: parsed project name from remote URL
+  - {ref}`${gitFallbackProjectName}<gitFallbackProjectName>`: fallback name when ne remote URL
+- {ref}`${projectName}<projectName>` default value is now {ref}`${gitProjectName}<gitProjectName>`
+
+---
+
 ## Release 2.2
 
 ### Config updates

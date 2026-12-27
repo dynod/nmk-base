@@ -12,7 +12,7 @@ config:
     nmk-base: https://nmk-base.readthedocs.io/
 
   # Some default things about the project
-  projectName: MyProject
+  projectName: ${gitProjectName}
   projectAuthor: Project Author
   projectDescription: Some project description
   projectReadme: ${PROJECTDIR}/README.md

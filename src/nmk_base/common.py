@@ -112,7 +112,7 @@ class TemplateBuilder(NmkTaskBuilder):
         # Probably nothing to do with path, use raw value
         return v  # pragma: no cover
 
-    def render_template(self, template: Path, kwargs: dict[str, str]) -> str:
+    def render_template(self, template: Path, kwargs: dict[str, Any]) -> str:
         """
         Render template into a string, with provided keywords and config items
 
@@ -177,7 +177,7 @@ class TemplateBuilder(NmkTaskBuilder):
         self,
         template: Path,
         output: Path,
-        kwargs: dict[str, str],
+        kwargs: dict[str, Any],
         file_updated_info: str | None = None,
     ) -> str:
         """
@@ -214,7 +214,7 @@ class TemplateBuilder(NmkTaskBuilder):
     def build(  # type: ignore
         self,
         template: str,
-        kwargs: dict[str, str] | None = None,
+        kwargs: dict[str, str | list[str]] | None = None,
         file_updated_info: str | None = None,
     ):  # pyright: ignore[reportIncompatibleMethodOverride]
         """
