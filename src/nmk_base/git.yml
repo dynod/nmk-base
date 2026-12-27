@@ -67,6 +67,30 @@ config:
       remote_url: ${gitRemoteUrl}
       fallback: ${gitFallbackProjectName}
 
+  # Git first commit hash
+  gitFirstCommitHash:
+    __resolver__: nmk_base.git.CommitHashResolver
+    params:
+      reverse: true
+
+  # Git last commit hash
+  gitLastCommitHash:
+    __resolver__: nmk_base.git.CommitHashResolver
+    params:
+      reverse: false
+
+  # Git first commit date+time
+  gitFirstCommitDateTime:
+    __resolver__: nmk_base.git.CommitDateTimeResolver
+    params:
+      hash: ${gitFirstCommitHash}
+
+  # Git last commit date+time
+  gitLastCommitDateTime:
+    __resolver__: nmk_base.git.CommitDateTimeResolver
+    params:
+      hash: ${gitLastCommitHash}
+
 tasks:
   # To refresh git version stamp file
   git.version:

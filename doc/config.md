@@ -465,6 +465,78 @@ _<span style="color:green">Added in version 2.3.0</span>_
 
 ---
 
+(gitFirstCommitHash)=
+
+### **`gitFirstCommitHash`** -- hash of the first git commit
+
+| Type | Default value                                           |
+| ---- | ------------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.CommitHashResolver` |
+
+Return the hash of the project first commit.
+
+```{note}
+Will return an empty string if unable to get first commit info (e.g. young project without any commit)
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitLastCommitHash)=
+
+### **`gitLastCommitHash`** -- hash of the last git commit
+
+| Type | Default value                                           |
+| ---- | ------------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.CommitHashResolver` |
+
+Return the hash of the project last commit.
+
+```{note}
+Will return an empty string if unable to get last commit info (e.g. young project without any commit)
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitFirstCommitDateTime)=
+
+### **`gitFirstCommitDateTime`** -- date+time of the first git commit
+
+| Type | Default value                                               |
+| ---- | ----------------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.CommitDateTimeResolver` |
+
+Return the date and time (in [RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format) of the project first commit.
+
+```{note}
+Will return an empty string if unable to get first commit info (e.g. young project without any commit)
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
+(gitLastCommitDateTime)=
+
+### **`gitLastCommitDateTime`** -- date+time of the last git commit
+
+| Type | Default value                                               |
+| ---- | ----------------------------------------------------------- |
+| str  | Resolved by {py:class}`nmk_base.git.CommitDateTimeResolver` |
+
+Return the date and time (in [RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format) of the project last commit.
+
+```{note}
+Will return an empty string if unable to get last commit info (e.g. young project without any commit)
+```
+
+_<span style="color:green">Added in version 2.3.0</span>_
+
+---
+
 ## Python venv
 
 ---

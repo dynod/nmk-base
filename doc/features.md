@@ -9,9 +9,14 @@ Since development usually implies to ignore some files of the project in source 
 
 Both tasks behavior are configured by items described in {ref}`this chapter<git-config>`
 
-## Version detection
+## Git information
 
-Current project version is automatically detected from git tags, and generated in the {ref}`${gitVersion}<gitVersion>` config item.
+Current project details are automatically detected from git:
+
+- {ref}`${gitVersion}<gitVersion>`: project version parsed from tags
+- {ref}`${gitRemoteUrl}<gitRemoteUrl>`: git remote URL
+- {ref}`${gitFirstCommitHash}<gitFirstCommitHash>` / {ref}`${gitLastCommitHash}<gitLastCommitHash>`: first/last commit hash
+- {ref}`${gitFirstCommitDateTime}<gitFirstCommitDateTime>` / {ref}`${gitLastCommitDateTime}<gitLastCommitDateTime>`: first/last commit date + time
 
 ## Project name detection
 
