@@ -3,8 +3,10 @@ Python module for **nmk-base** git related resolvers and builders.
 """
 
 import os
+import re
 import subprocess
 from pathlib import Path
+from typing import Any, cast
 
 from nmk.errors import NmkStopHereError
 from nmk.model.builder import NmkTaskBuilder
@@ -39,7 +41,7 @@ class GitVersionRefresh(NmkTaskBuilder):
                 do_update = version != persisted_version
         if do_update:
             # Yep, update persisted version
-            self.logger.info(self.task.emoji, self.task.description)
+            self.logger.info(cast(str, self.task.emoji), self.task.description)
             with stamp_file.open("w") as f:
                 f.write(version)
         else:
@@ -61,7 +63,7 @@ class GitClean(NmkTaskBuilder):
 
         # Full clean, just warn before
         self.logger.warning("Clean all git ignored files; use buildenv script to setup the project again")
-        subprocess.run(["git", "clean", "-fdX"], cwd=self.model.config[NmkRootConfig.PROJECT_DIR].value, check=True)
+        subprocess.run(["git", "clean", "-fdX"], cwd=Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value)), check=True)
         raise NmkStopHereError()
 
 
@@ -80,7 +82,7 @@ class GitVersionResolver(NmkStrConfigResolver):
         """
 
         # Get version from git
-        cwd = self.model.config[NmkRootConfig.PROJECT_DIR].value
+        cwd = Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value))
         cp = run_with_logs(["git", "describe", "--tags", "--dirty"], cwd=cwd, check=False)
         if cp.returncode == 0:
             # At least one tag
@@ -117,7 +119,7 @@ class GitFileFragmentUpdater(TemplateBuilder):
         """
         return missing_input == self.main_input
 
-    def build_fragment(self, kwargs: dict[str, str], template: str):
+    def build_fragment(self, kwargs: dict[str, Any], template: str):
         """
         Build fragment to be inserted in file that can be also manually edited
 
@@ -170,7 +172,7 @@ class GitIgnore(GitFileFragmentUpdater):
     Builder for **git.ignore** task
     """
 
-    def prepare_ignored_file(self, ignored_file: str) -> str:
+    def prepare_ignored_file(self, ignored_file: str) -> str | None:
         """
         Prepare ignored file path by making it relative to project path (is possible)
 
@@ -183,7 +185,7 @@ class GitIgnore(GitFileFragmentUpdater):
         if p.is_absolute():
             try:
                 # Assume path is relative to project
-                return p.relative_to(self.model.config[NmkRootConfig.PROJECT_DIR].value).as_posix()
+                return p.relative_to(Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value))).as_posix()
             except ValueError:
                 self.logger.warning(f"Can't ignore non project-relative absolute path: {ignored_file}")
                 return None
@@ -225,7 +227,7 @@ class GitIsDirty(NmkTaskBuilder):
         """
         Build logic for **git.dirty** task: verifies if **git status --porcelain** output is empty
         """
-        cwd = self.model.config[NmkRootConfig.PROJECT_DIR].value
+        cwd = Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value))
         status_output = run_with_logs(["git", "status", "--porcelain"], cwd=cwd).stdout.splitlines(keepends=False)
         if len(status_output):
             # Display diff
@@ -250,3 +252,62 @@ class CIResolver(NmkBoolConfigResolver):
         """
         result = "CI" in os.environ and (len(os.environ["CI"]) > 0)
         return not result if invert else result
+
+
+class RemoteResolver(NmkStrConfigResolver):
+    """
+    Resolver for git remote URL
+    """
+
+    def get_value(self, name: str, remote_name: str) -> str:  # type: ignore
+        """
+        Parse remote URL for specified remote
+
+        :param name: config item name
+        :param remote_name: git remote for which to parse remote
+        :return: parsed remote URL
+        """
+
+        # Prepare pattern for remote
+        REMOTE_PATTERN = re.compile(f"{remote_name}[\\t ]+([^\\t ]+)[\\t ]+\\(fetch\\)")
+
+        # Query git remote
+        cp = run_with_logs(["git", "remote", "-v"], cwd=Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value)), check=False)
+        if cp.returncode != 0:
+            # Command failed, no URL
+            return ""
+
+        # Parse required remote URL
+        for line in cp.stdout.split("\n"):
+            m = REMOTE_PATTERN.match(line)
+            if m is not None:
+                return m.group(1)
+
+        # No match, no URL
+        return ""
+
+
+class ProjectNameResolver(NmkStrConfigResolver):
+    """
+    Resolver for project name (parsed from remote URL)
+    """
+
+    def get_value(self, name: str, remote_url: str, fallback: str) -> str:  # type: ignore
+        """
+        Get project name from remote URL (with fallback if no URL)
+
+        :param name: config item name
+        :param remote_url: git remote URL to be parsed
+        :param fallback: fallback name if not URL provided
+        :return: parsed project name
+        """
+
+        # Fallback if no URL
+        if not remote_url:
+            return fallback
+
+        # Get last "path" segment, without .git extension (if any)
+        last_url_segment = Path(remote_url).name
+        if last_url_segment.lower().endswith(".git"):
+            last_url_segment = last_url_segment[:-4]
+        return last_url_segment

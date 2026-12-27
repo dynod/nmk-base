@@ -10,4 +10,4 @@ class TestBasePluginApi(NmkBaseTester):
 
     def test_resolver(self):
         self.nmk(self.prepare_project("ref_base.yml"), extra_args=["--print", "projectName", "--print", "projectAuthor"])
-        self.check_logs('Config dump: { "projectName": "MyProject", "projectAuthor": "Project Author" }')
+        self.check_logs('Config dump: { "projectName": "nmk-base", "projectAuthor": "Project Author" }')

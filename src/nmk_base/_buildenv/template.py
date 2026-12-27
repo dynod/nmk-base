@@ -134,7 +134,7 @@ class NmkBaseProjectTemplate(BuildEnvProjectTemplate):
         return {
             "refs": "Plugin references",
             "config": "\nProject configuration",
-            "config.projectName": "\nProject name",
+            "config.projectDescription": "\nProject description",
             "config.venvPkgDeps": "\nProject package dependencies",
             "config.venvArchiveDeps": "\nProject package dependencies (from local files)",
         }
@@ -145,7 +145,7 @@ class NmkBaseProjectTemplate(BuildEnvProjectTemplate):
         Get the config items to be added to the generated nmk.yml file, as a dict.
         """
 
-        return {"projectName": self.project_name}
+        return {"projectDescription": "Some one-line description about this project"}
 
     def handle_dependencies(self, packages: list[str]) -> dict[str, NmkConfigType]:
         """
@@ -157,6 +157,12 @@ class NmkBaseProjectTemplate(BuildEnvProjectTemplate):
         simple_refs: list[str] = []
         file_refs: list[str] = []
         assert self.info.project_root
+
+        def add_simple_ref(pkg: str):
+            # Just filter default buildenv dependency
+            if not pkg.startswith("buildenv>"):
+                simple_refs.append(pkg)
+
         for package in map(lambda x: x.split(":")[-1], packages):  # Ignore dependency groups, if any (e.g. `dev:package` -> `package`)
             if "." in package:
                 package_path = Path(package)
@@ -165,9 +171,9 @@ class NmkBaseProjectTemplate(BuildEnvProjectTemplate):
                 elif (self.info.project_root / package).is_file():
                     file_refs.append(f"${{PROJECTDIR}}/{package}")
                 else:
-                    simple_refs.append(package)
+                    add_simple_ref(package)
             else:
-                simple_refs.append(package)
+                add_simple_ref(package)
 
         # Build settings
         if simple_refs:  # pragma: no branch

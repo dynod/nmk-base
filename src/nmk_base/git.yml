@@ -48,6 +48,25 @@ config:
   # Enable dirty check?
   gitEnableDirtyCheck: ${isCIBuild}
 
+  # Git main remote name
+  gitRemoteName: origin
+
+  # Git main remote URL
+  gitRemoteUrl:
+    __resolver__: nmk_base.git.RemoteResolver
+    params:
+      remote_name: ${gitRemoteName}
+
+  # Fallback project name, if project has no git remote URL
+  gitFallbackProjectName: MyProject
+
+  # Git project name, parsed from remote URL
+  gitProjectName:
+    __resolver__: nmk_base.git.ProjectNameResolver
+    params:
+      remote_url: ${gitRemoteUrl}
+      fallback: ${gitFallbackProjectName}
+
 tasks:
   # To refresh git version stamp file
   git.version:

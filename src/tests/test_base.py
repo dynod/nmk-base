@@ -403,3 +403,59 @@ class TestBasePlugin(NmkBaseTester):
         p = self.prepare_project("ref_base.yml")
         self.nmk(p, extra_args=["--print", "projectLicenseIsStandard", "--config", "projectLicense=MIT"])
         self.check_logs('Config dump: { "projectLicenseIsStandard": true }')
+
+    def test_git_remote_default(self, monkeypatch: pytest.MonkeyPatch):
+        # Try with successful git command
+        monkeypatch.setattr(
+            subprocess,
+            "run",
+            lambda all_args, check, capture_output, text, encoding, cwd, errors: (  # type: ignore
+                subprocess.CompletedProcess(all_args, 0, "origin  git@github.com:dynod/nmk-base.git (fetch)", "")  # type: ignore
+            ),  # type: ignore
+        )
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitRemoteUrl"])
+        self.check_logs('Config dump: { "gitRemoteUrl": "git@github.com:dynod/nmk-base.git" }')
+
+    def test_git_remote_bad_name(self):
+        # Try with successful git command, but fancy remote name
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitRemoteUrl", "--config", "gitRemoteName=foo"])
+        self.check_logs('Config dump: { "gitRemoteUrl": "" }')
+
+    def test_git_remote_no_git(self, monkeypatch: pytest.MonkeyPatch):
+        # Try with failing git command
+        monkeypatch.setattr(
+            subprocess,
+            "run",
+            lambda all_args, check, capture_output, text, encoding, cwd, errors: (  # type: ignore
+                subprocess.CompletedProcess(all_args, 1, "", "")  # type: ignore
+            ),  # type: ignore
+        )
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitRemoteUrl"])
+        self.check_logs('Config dump: { "gitRemoteUrl": "" }')
+
+    def test_git_project_default(self):
+        # Try with successful git command
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitProjectName"])
+        self.check_logs('Config dump: { "gitProjectName": "nmk-base" }')
+
+    def test_git_project_fallback(self):
+        # Try with successful no URL
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitProjectName", "--config", "gitRemoteUrl="])
+        self.check_logs('Config dump: { "gitProjectName": "MyProject" }')
+
+    def test_git_project_no_git_suffix(self):
+        # Try with URL not finishing with ".git"
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitProjectName", "--config", "gitRemoteUrl=http://some.git.com/user/my-prj"])
+        self.check_logs('Config dump: { "gitProjectName": "my-prj" }')
+
+    def test_git_project_with_git_suffix(self):
+        # Try with URL not finishing with ".git"
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "gitProjectName", "--config", "gitRemoteUrl=http://some.git.com/user/my-prj.git"])
+        self.check_logs('Config dump: { "gitProjectName": "my-prj" }')
