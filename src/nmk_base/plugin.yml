@@ -9,4 +9,5 @@ refs:
   - venv.yml # Python venv handling
   - buildenv.yml # Refresh buildenv files
   - java.yml # Java runtime handling
+  - time.yml # Date+time handling
   - deprecated.yml # Deprecated configuration options
