@@ -89,3 +89,12 @@ The {ref}`${projectLicense}<projectLicense>` allows to specify the project licen
 - or any custom or proprietary license identifier
 
 The {ref}`${projectLicenseIsStandard}<projectLicenseIsStandard>` item can be used by **nmk** projects or plugins to check for this standard ID status.
+
+## Current time
+
+When it's necessary to include current time in any build logic, following items are available to provide the information:
+
+- {ref}`${currentDateTime}<currentDateTime>`: current date + time ([RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format)
+- {ref}`${currentDate}<currentDate>`: current date
+- {ref}`${currentTime}<currentTime>`: current time
+- {ref}`${currentYear}<currentYear>`: current year

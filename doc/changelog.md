@@ -17,6 +17,11 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
   - {ref}`${gitRemoteUrl}<gitRemoteUrl>`: parsed git remote URL
   - {ref}`${gitProjectName}<gitProjectName>`: parsed project name from remote URL
   - {ref}`${gitFallbackProjectName}<gitFallbackProjectName>`: fallback name when ne remote URL
+- Added current time related items:
+  - {ref}`${currentDateTime}<currentDateTime>`: current date + time ([RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format)
+  - {ref}`${currentDate}<currentDate>`: current date
+  - {ref}`${currentTime}<currentTime>`: current time
+  - {ref}`${currentYear}<currentYear>`: current year
 - {ref}`${projectName}<projectName>` default value is now {ref}`${gitProjectName}<gitProjectName>`
 
 ---

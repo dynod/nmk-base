@@ -459,3 +459,13 @@ class TestBasePlugin(NmkBaseTester):
         p = self.prepare_project("ref_base.yml")
         self.nmk(p, extra_args=["--print", "gitProjectName", "--config", "gitRemoteUrl=http://some.git.com/user/my-prj.git"])
         self.check_logs('Config dump: { "gitProjectName": "my-prj" }')
+
+    def test_time(self):
+        # Dump current time info
+        p = self.prepare_project("ref_base.yml")
+        self.nmk(p, extra_args=["--print", "currentDateTime", "--print", "currentDate", "--print", "currentTime", "--print", "currentYear"])
+        self.check_logs(
+            re.compile(
+                r'Config dump: \{ "currentDateTime": "\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\+\d{2}:\d{2}", "currentDate": "\d{4}-\d{2}-\d{2}", "currentTime": "\d{2}:\d{2}:\d{2}\+\d{2}:\d{2}", "currentYear": "\d{4}" \}'
+            )
+        )

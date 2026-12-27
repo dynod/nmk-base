@@ -1,0 +1,28 @@
+config:
+  # Current date and time
+  currentDateTime:
+    __resolver__: nmk_base.time.TimeResolver
+    params:
+      with_date: true
+      with_time: true
+
+  # Current date
+  currentDate:
+    __resolver__: nmk_base.time.TimeResolver
+    params:
+      with_date: true
+      with_time: false
+
+  # Current time
+  currentTime:
+    __resolver__: nmk_base.time.TimeResolver
+    params:
+      with_date: false
+      with_time: true
+
+  # Current year
+  currentYear:
+    __resolver__: nmk_base.time.TimeResolver
+    params:
+      with_date: false
+      with_time: false
