@@ -311,3 +311,59 @@ class ProjectNameResolver(NmkStrConfigResolver):
         if last_url_segment.lower().endswith(".git"):
             last_url_segment = last_url_segment[:-4]
         return last_url_segment
+
+
+class CommitHashResolver(NmkStrConfigResolver):
+    """
+    Commit hash resolver
+    """
+
+    def get_value(self, name: str, reverse: bool) -> str:  # type: ignore
+        """
+        Get some commit hash
+
+        :param name: config item name
+        :param reverse: if false, handle last commit; if true, handle first commit
+        :return: expected commit hash; empty on error
+        """
+
+        # Ask to git
+        cp = run_with_logs(
+            ["git", "rev-list"] + (["--max-parents=0"] if reverse else ["-n", "1"]) + ["HEAD"],
+            cwd=Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value)),
+            check=False,
+        )
+        if cp.returncode != 0:
+            # Command failed, no URL
+            return ""
+        return cp.stdout.splitlines()[0]
+
+
+class CommitDateTimeResolver(NmkStrConfigResolver):
+    """
+    Commit date/time resolver
+    """
+
+    def get_value(self, name: str, hash: str) -> str:  # type: ignore
+        """
+        Get some commit date/time information
+
+        :param name: config item name
+        :param hash: commit hash to work with
+        :return: commit date/time information (RFC 3339)
+        """
+
+        # No hash, no date
+        if not hash:
+            return ""
+
+        # Ask to git
+        cp = run_with_logs(
+            ["git", "log", '--format="%aI"', hash, "-n", "1"],
+            cwd=Path(cast(str, self.model.config[NmkRootConfig.PROJECT_DIR].value)),
+            check=False,
+        )
+        if cp.returncode != 0:
+            # Command failed, no URL
+            return ""
+        return cp.stdout.splitlines()[0].replace("T", " ").replace('"', "")

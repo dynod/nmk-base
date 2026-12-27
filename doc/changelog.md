@@ -17,6 +17,9 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
   - {ref}`${gitRemoteUrl}<gitRemoteUrl>`: parsed git remote URL
   - {ref}`${gitProjectName}<gitProjectName>`: parsed project name from remote URL
   - {ref}`${gitFallbackProjectName}<gitFallbackProjectName>`: fallback name when ne remote URL
+- Added git commits related items:
+  - {ref}`${gitFirstCommitHash}<gitFirstCommitHash>` / {ref}`${gitLastCommitHash}<gitLastCommitHash>`: to get first/last commit hash
+  - {ref}`${gitFirstCommitDateTime}<gitFirstCommitDateTime>` / {ref}`${gitLastCommitDateTime}<gitLastCommitDateTime>`: to get first/last commit date + time ([RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format)
 - Added current time related items:
   - {ref}`${currentDateTime}<currentDateTime>`: current date + time ([RFC 3339](https://www.rfc-editor.org/info/rfc3339/) format)
   - {ref}`${currentDate}<currentDate>`: current date

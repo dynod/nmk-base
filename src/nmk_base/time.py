@@ -2,6 +2,7 @@
 Python module for time-related handling
 """
 
+import sys
 from datetime import datetime
 
 from nmk.model.resolver import NmkStrConfigResolver
@@ -26,7 +27,7 @@ class TimeResolver(NmkStrConfigResolver):
 
         # Format output according to requirement
         date_format = "%Y-%m-%d"
-        time_format = "%H:%M:%S%:z"
+        time_format = "%H:%M:%S" + ("%:z" if sys.version_info >= (3, 12) else "%z")
         if with_date and with_time:
             # Date and time
             format = f"{date_format} {time_format}"
