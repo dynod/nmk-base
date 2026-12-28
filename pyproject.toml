@@ -30,6 +30,7 @@ dependencies = [
     "license-expression",
 ]
 description = "Base plugin for nmk build system"
+license = "MIT"
 
 [[project.authors]]
 name = "The dynod project"
@@ -41,10 +42,8 @@ name = "The dynod project"
 file = "README.md"
 content-type = "text/markdown"
 
-[project.license]
-text = "MIT License"
-
 [project.urls]
+Documentation = "https://nmk-base.readthedocs.io/"
 Homepage = "https://github.com/dynod/nmk-base"
 Repository = "https://github.com/dynod/nmk-base"
 Issues = "https://github.com/dynod/nmk/issues?q=is%3Aopen+is%3Aissue+label%3Aplugin%3Abase"

@@ -184,11 +184,15 @@ _<span style="color:green">Added in version 2.2.0</span>_
 
 ### **`projectLicenseFile`** -- project license file
 
-| Type | Default value                                                                                   |
-| ---- | ----------------------------------------------------------------------------------------------- |
-| str  | "[${PROJECTDIR}](https://nmk.readthedocs.io/en/stable/file.html#built-in-config-items)/LICENSE" |
+| Type | Default value |
+| ---- | ------------- |
+| str  | ""            |
 
 Path to project license file
+
+```{note}
+Recommended value for the license file is "[${PROJECTDIR}](https://nmk.readthedocs.io/en/stable/file.html#built-in-config-items)/LICENSE". It shall be set only if the file actually exists.
+```
 
 _<span style="color:green">Added in version 2.2.0</span>_
 
