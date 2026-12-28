@@ -9,7 +9,7 @@ config:
       license_id: ${projectLicense}
 
   # Path to license file
-  projectLicenseFile: ${PROJECTDIR}/LICENSE
+  projectLicenseFile: ""
 
   # Path to shared license template file
   projectLicenseTemplate: ""
